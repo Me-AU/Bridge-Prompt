@@ -1,5 +1,30 @@
 # Bridge-Prompt: Towards Ordinal Action Understanding in Instructional Videos
 
+## My experiment with short clips
+
+What should a fixed-length clip loader return when there are fewer frames than requested? I added a [dataset experiment](https://github.com/Me-AU/Bridge-Prompt/blob/6099af1d2014765f5d9695fc129c75e084763351/datasets/new_datasets.py) to the [original Bridge-Prompt project](https://github.com/ttlmh/Bridge-Prompt). It reads XML annotations, sorts numbered frame files and repeats the last available frame when a sample runs past the end.
+
+**Try the boundary case.** From this fork's root run the [standalone check](check_frame_sampling.py) in a Python environment with matching CPU builds of PyTorch and torchvision, plus Pillow and NumPy. Tested with Python 3.12, PyTorch 2.2.2, torchvision 0.17.2 and NumPy 1.26.4.
+
+```sh
+python check_frame_sampling.py
+```
+
+| Position | Source frame | Red value |
+|---:|---:|---:|
+| 1 | 1 | 60 |
+| 2 | 2 | 120 |
+| 3 | 10 | 240 |
+| 4 | 10 | 240 |
+
+The check writes three tiny images and one fictional annotation into a temporary directory. Frame 10 comes after frame 2, and the fourth sample reuses frame 10. Checking actual pixel values catches a sorting error that a shape check would miss.
+
+**Scope.** The [work-in-progress commit](https://github.com/Me-AU/Bridge-Prompt/commit/6099af1d2014765f5d9695fc129c75e084763351) also contains [setup helpers](data), a [scratch notebook](test.ipynb) and [training entry point edits](train.py) including a commented tracking import. Only the dataset fixture above was exercised here. Integration with the training loop and model performance remain unverified.
+
+## Original project
+
+The method, paper and results below belong to the original authors.
+
 Created by [Muheng Li](https://ttlmh.github.io/), [Lei Chen](http://ivg.au.tsinghua.edu.cn/people/Lei_Chen/), [Yueqi Duan](https://duanyueqi.github.io/), Zhilan Hu, [Jianjiang Feng](https://scholar.google.com/citations?user=qlcjuzcAAAAJ&hl=en), [Jie Zhou](https://scholar.google.com/citations?user=6a79aPwAAAAJ&hl=en&authuser=1), [Jiwen Lu](https://scholar.google.com/citations?user=TN8uDQoAAAAJ&hl=en&authuser=1)
 
 This repository contains PyTorch implementation for Bridge-Prompt (CVPR 2022).
