@@ -2,7 +2,7 @@
 
 ## My experiment with short clips
 
-What should a fixed-length clip loader return when there are fewer frames than requested? I added a [dataset experiment](https://github.com/Me-AU/Bridge-Prompt/blob/6099af1d2014765f5d9695fc129c75e084763351/datasets/new_datasets.py) to the [original Bridge-Prompt project](https://github.com/ttlmh/Bridge-Prompt). It reads XML annotations, sorts numbered frame files and repeats the last available frame when a sample runs past the end.
+I adapted the [Bridge-Prompt codebase](https://github.com/ttlmh/Bridge-Prompt) for experiments with short video clips. I worked on setup and the training entry point, then built a [dataset loader](https://github.com/Me-AU/Bridge-Prompt/blob/6099af1d2014765f5d9695fc129c75e084763351/datasets/new_datasets.py) that reads XML annotations, sorts frame numbers and repeats the final frame when the requested clip runs past the end.
 
 **Try the boundary case.** From this fork's root run the [standalone check](check_frame_sampling.py) in a Python environment with matching CPU builds of PyTorch and torchvision, plus Pillow and NumPy. Tested with Python 3.12, PyTorch 2.2.2, torchvision 0.17.2 and NumPy 1.26.4.
 
