@@ -2,7 +2,7 @@
 
 ## My experiment with short clips
 
-What should a sampler return when it needs four frames and a clip has only three?
+For my instructional video experiments, a training sample could require more frames than a clip contained. In the three-frame test below, the loader returns frames 1, 2, 10 and 10. The sequence checks both numeric ordering and how the sampler fills the last position.
 
 I adapted the [Bridge-Prompt codebase](https://github.com/ttlmh/Bridge-Prompt) for instructional video experiments, including setup, the training entry point and a [dataset loader](https://github.com/Me-AU/Bridge-Prompt/blob/6099af1d2014765f5d9695fc129c75e084763351/datasets/new_datasets.py) that reads XML annotations, orders frame numbers and repeats the last available frame for short clips.
 
