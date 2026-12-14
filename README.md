@@ -2,11 +2,11 @@
 
 ## My experiment with short clips
 
-For my instructional video experiments, a training sample could require more frames than a clip contained. In the three-frame test below, the loader returns frames 1, 2, 10 and 10. The sequence checks both numeric ordering and how the sampler fills the last position.
+The order of steps matters in instructional video. Sorting frame names as text can put frame 10 before frame 2. A training sample can also ask for a fourth frame when the clip only has three.
 
 I adapted the [Bridge-Prompt codebase](https://github.com/ttlmh/Bridge-Prompt) for instructional video experiments, including setup, the training entry point and a [dataset loader](https://github.com/Me-AU/Bridge-Prompt/blob/6099af1d2014765f5d9695fc129c75e084763351/datasets/new_datasets.py) that reads XML annotations, orders frame numbers and repeats the last available frame for short clips.
 
-**Try the boundary case.** From this fork's root run the [standalone check](check_frame_sampling.py) in a Python environment with matching CPU builds of PyTorch and torchvision, plus Pillow and NumPy. Tested with Python 3.12, PyTorch 2.2.2, torchvision 0.17.2 and NumPy 1.26.4.
+**Try the boundary case.** The expected sequence is `1, 2, 10, 10`. From this fork’s root run the [standalone check](check_frame_sampling.py) in a Python environment with matching CPU builds of PyTorch and torchvision, plus Pillow and NumPy. Tested with Python 3.12, PyTorch 2.2.2, torchvision 0.17.2 and NumPy 1.26.4.
 
 ```sh
 python check_frame_sampling.py
