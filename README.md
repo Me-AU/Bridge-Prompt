@@ -2,7 +2,7 @@
 
 ## My experiment with short clips
 
-Sorting filenames as text can put frame 10 before frame 2. In an instructional video, that can change the order of the steps the model sees. I tested the loader with three frames and four requested samples to check both ordering and padding.
+An instructional video can have the right number of frames and show the steps in the wrong order. Sorting filenames as text can put frame 10 ahead of frame 2. I checked the actual pixels the loader returned when I asked it for four samples from a three-frame clip.
 
 I adapted the [Bridge-Prompt codebase](https://github.com/ttlmh/Bridge-Prompt) for instructional video experiments, including setup, the training entry point and a [dataset loader](https://github.com/Me-AU/Bridge-Prompt/blob/6099af1d2014765f5d9695fc129c75e084763351/datasets/new_datasets.py) that reads XML annotations, orders frame numbers and repeats the last available frame for short clips.
 
