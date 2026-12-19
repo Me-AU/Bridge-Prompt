@@ -1,12 +1,10 @@
-# Bridge-Prompt · Preserving the order of actions in short videos
-
-<a name="bridge-prompt-towards-ordinal-action-understanding-in-instructional-videos"></a>
+# Bridge-Prompt: Towards Ordinal Action Understanding in Instructional Videos
 
 ## My experiment with short clips
 
-A loader can return four frames in the expected tensor shape and still scramble an instruction. A text sort, for example, puts frame 10 before frame 2. I used pixel values to check the sequence returned for a three-frame clip.
+An instructional video can have the right number of frames and show the steps in the wrong order. Sorting filenames as text can put frame 10 ahead of frame 2. I checked the actual pixels the loader returned when I asked it for four samples from a three-frame clip.
 
-For this fork of [Bridge-Prompt](https://github.com/ttlmh/Bridge-Prompt), I adapted the training entry point, setup and [dataset loader](https://github.com/Me-AU/Bridge-Prompt/blob/6099af1d2014765f5d9695fc129c75e084763351/datasets/new_datasets.py) for XML annotations. The loader sorts frames numerically and repeats the last frame when a clip is too short.
+I adapted the [Bridge-Prompt codebase](https://github.com/ttlmh/Bridge-Prompt) for instructional video experiments, including setup, the training entry point and a [dataset loader](https://github.com/Me-AU/Bridge-Prompt/blob/6099af1d2014765f5d9695fc129c75e084763351/datasets/new_datasets.py) that reads XML annotations, orders frame numbers and repeats the last available frame for short clips.
 
 **Try the boundary case.** The expected sequence is `1, 2, 10, 10`. From this fork’s root run the [standalone check](check_frame_sampling.py) in a Python environment with matching CPU builds of PyTorch and torchvision, plus Pillow and NumPy. Tested with Python 3.12, PyTorch 2.2.2, torchvision 0.17.2 and NumPy 1.26.4.
 
